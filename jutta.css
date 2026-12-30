@@ -1,0 +1,937 @@
+/* 
+    Group Name: NextGenDevelopers
+    Project Chosen: Online Marketplace
+    Filename: jutta.css
+    Purpose: Main stylesheet for the Jutta marketplace prototype.
+             Handles layout, typography, buttons, cards, forms,
+             product grids, and responsive behavior.
+*/
+
+/* Fonts and base reset */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600;700&display=swap');
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+/* Make body full height so footer can sit at the bottom */
+html, body {
+    height: 100%;
+}
+
+body {
+    font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background: #F3F4F6;
+    color: #111827;
+    line-height: 1.6;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Headings use Poppins for stronger identity */
+h1, h2, h3, h4 {
+    font-family: "Poppins", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    color: #020617;
+}
+
+h1 {
+    font-size: 2rem;
+    font-weight: 700;
+}
+
+h2 {
+    font-size: 1.4rem;
+    font-weight: 600;
+}
+
+h3 {
+    font-size: 1.05rem;
+    font-weight: 600;
+}
+
+/* Skip link for keyboard and screen reader users */
+.skip-link {
+    position: absolute;
+    left: -999px;
+    top: 0;
+    background: #0F172A;
+    color: #F9FAFB;
+    padding: 0.5rem 0.8rem;
+    border-radius: 0 0 0.5rem 0.5rem;
+    z-index: 100;
+}
+.skip-link:focus {
+    left: 0.5rem;
+}
+
+/* Header and top navigation */
+
+header {
+    padding: 0.9rem 2rem;
+    display: flex;
+    align-items: center;
+    gap: 1.6rem;
+    background: #FFFFFF;
+    box-shadow: 0 1px 0 rgba(15,23,42,0.06);
+}
+
+/* Jutta logo text */
+.logo {
+    font-family: "Poppins", serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: #0F172A;
+}
+
+/* Global search bar in header */
+.search-bar {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+}
+
+.search-input {
+    flex: 1;
+    border-radius: 999px;
+    border: 1px solid #E5E7EB;
+    padding: 0.6rem 1rem;
+    font-size: 0.95rem;
+    background: #F9FAFB;
+    color: #111827;
+}
+.search-input::placeholder {
+    color: #9CA3AF;
+}
+.search-input:focus {
+    outline: none;
+    border-color: #2563EB;
+    box-shadow: 0 0 0 3px rgba(37,99,235,0.22);
+}
+
+/* Header navigation items (Home, Profile, Login, Cart) */
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 0.6rem;
+}
+
+.nav-btn-link,
+.nav-btn {
+    display: inline-block;
+    padding: 0.45rem 1.15rem;
+    border-radius: 999px;
+    border: none;
+    background: #0F172A;
+    color: #F9FAFB;
+    text-decoration: none;
+    font-weight: 600;
+    cursor: pointer;
+    font-size: 0.92rem;
+    transition: background-color 0.18s ease, transform 0.12s ease, box-shadow 0.18s ease;
+}
+
+.nav-btn-link:hover,
+.nav-btn:hover {
+    background: #1D4ED8;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 14px rgba(15,23,42,0.26);
+}
+
+/* Active pill for current page */
+.nav-btn-link.active {
+    background: #FFFFFF;
+    color: #0F172A;
+    box-shadow: 0 2px 10px rgba(15,23,42,0.18);
+}
+
+/* Top category navigation (Men, Women, Kids, Sell) */
+.category-nav {
+    padding: 0.4rem 2rem 0.9rem;
+    background: transparent;
+}
+.category-nav ul {
+    list-style: none;
+    display: flex;
+    gap: 1.7rem;
+}
+.category-nav a {
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: #111827;
+    transition: color 0.16s ease;
+}
+.category-nav a:hover {
+    color: #2563EB;
+}
+
+/* Main page wrapper centered on large screens */
+.page-wrapper {
+    flex: 1;
+    width: 100%;
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 0 1.5rem 2.5rem;
+}
+
+/* Main white card used on most pages (home slider, profile, etc.) */
+.main-card {
+    background: #ffffff;
+    border-radius: 20px;
+    padding: 2.6rem 2.8rem;
+    box-shadow: 0 18px 45px rgba(15,23,42,0.12);
+    margin-top: 1.2rem;
+}
+
+/* Hero slider on the homepage */
+
+/* Layout: left arrow, hero content, right arrow */
+.hero-slider {
+    display: grid;
+    grid-template-columns: 60px minmax(0, 1fr) 60px;
+    align-items: center;
+    gap: 2rem;
+    width: 100%;
+    min-height: 540px;
+}
+
+/* Circular hero navigation arrows */
+.hero-nav-btn {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    border: none;
+    background: #0F172A;
+    color: #F9FAFB;
+    cursor: pointer;
+    font-size: 1.35rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.18s ease, transform 0.12s ease, box-shadow 0.18s ease;
+}
+.hero-nav-btn:hover {
+    background: #1D4ED8;
+    transform: translateY(-1px);
+    box-shadow: 0 8px 20px rgba(15,23,42,0.32);
+}
+
+/* Center area holding image and hero text */
+.hero-main {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.8rem;
+}
+
+/* Frame around hero product image */
+.hero-image-frame {
+    width: 100%;
+    max-width: 440px;
+    height: 320px;
+    background: radial-gradient(circle at top left, #F9FAFB 0, #E5E7EB 55%, #F9FAFB 100%);
+    border-radius: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    box-shadow:
+        0 18px 45px rgba(15,23,42,0.16),
+        0 0 0 1px rgba(148,163,184,0.25);
+}
+
+.hero-image-frame img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+}
+
+/* Text block under hero image */
+.hero-info {
+    text-align: center;
+    max-width: 520px;
+}
+
+.hero-category {
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: #6B7280;
+    margin-bottom: 0.35rem;
+}
+
+.hero-title {
+    font-family: "Poppins", sans-serif;
+    font-size: 1.9rem;
+    font-weight: 700;
+    margin-bottom: 0.35rem;
+    color: #020617;
+}
+
+.hero-price {
+    font-size: 1.35rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    color: #2563EB;
+}
+
+.hero-text {
+    font-size: 0.95rem;
+    margin-bottom: 0.12rem;
+    color: #4B5563;
+}
+.hero-text .label {
+    font-weight: 600;
+}
+
+/* Buttons under hero text (Shop more, Buy now) */
+.hero-cta {
+    margin-top: 1rem;
+    display: flex;
+    gap: 0.9rem;
+    justify-content: center;
+}
+
+/* Shared primary button style */
+.btn-primary {
+    background: #2563EB;
+    color: #F9FAFB;
+    border-radius: 999px;
+    border: none;
+    padding: 0.55rem 1.6rem;
+    cursor: pointer;
+    font-family: "Poppins", sans-serif;
+    font-weight: 600;
+    font-size: 0.95rem;
+    letter-spacing: 0.01em;
+    transition: background-color 0.18s ease, transform 0.12s ease, box-shadow 0.18s ease;
+}
+.btn-primary:hover {
+    background: #1D4ED8;
+    transform: translateY(-1px);
+    box-shadow: 0 8px 20px rgba(37,99,235,0.4);
+}
+
+/* Remove underline from profile action links */
+#profile-actions a {
+    text-decoration: none !important;
+}
+
+/* Keep underline removed on hover as well */
+#profile-actions a:hover {
+    text-decoration: none !important;
+}
+
+/* Product grids */
+
+.products-title {
+    text-align: center;
+    font-size: 1.6rem;
+    margin: 1.4rem 0 1.1rem;
+    color: #020617;
+}
+
+/* Default product grid: responsive columns */
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.4rem;
+}
+
+/* Home search results grid: keep card width and center items */
+#home-search-results .products-grid {
+    grid-template-columns: repeat(auto-fill, minmax(220px, 260px));
+    justify-content: center;
+}
+
+/* Single product card look */
+.product-card {
+    text-align: center;
+    padding: 1.2rem 1rem 1.5rem;
+    border-radius: 18px;
+    background: #FFFFFF;
+    box-shadow: 0 4px 16px rgba(15,23,42,0.08);
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
+    cursor: pointer;
+}
+
+.product-card img {
+    max-width: 100%;
+    height: auto;
+    margin-bottom: 0.85rem;
+    transition: transform 0.18s ease;
+}
+
+.product-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 26px rgba(15,23,42,0.22);
+}
+.product-card:hover img {
+    transform: scale(1.04);
+}
+
+.product-name {
+    font-family: "Poppins", sans-serif;
+    font-weight: 600;
+    margin-bottom: 0.35rem;
+    color: #020617;
+}
+.product-price {
+    font-weight: 700;
+    margin-bottom: 0.4rem;
+    color: #2563EB;
+}
+
+.product-type {
+    font-size: 0.9rem;
+    color: #6B7280;
+    margin-bottom: 0.4rem;
+}
+
+/* Rating text line on cards */
+.rating {
+    font-size: 0.9rem;
+    color: #FACC15;
+    margin-bottom: 0.55rem;
+}
+
+/* Optional seller line on some cards */
+.seller-line {
+    font-size: 0.9rem;
+    margin-bottom: 0.3rem;
+    color: #4B5563;
+}
+
+.seller-link {
+    color: #2563EB;
+    font-weight: 600;
+    text-decoration: underline;
+}
+
+/* Cart page layout */
+
+.cart-title {
+    text-align: center;
+    font-size: 1.8rem;
+    margin-bottom: 1.2rem;
+}
+
+/* One row in the cart */
+.cart-item {
+    display: grid;
+    grid-template-columns: 84px minmax(0, 2.6fr) minmax(0, 1fr);
+    gap: 1rem;
+    align-items: center;
+    padding: 1rem 0;
+    border-top: 1px solid #E5E7EB;
+}
+.cart-item:first-of-type {
+    border-top: none;
+}
+
+.cart-item img {
+    width: 84px;
+    height: auto;
+    border-radius: 12px;
+    box-shadow: 0 3px 8px rgba(15,23,42,0.2);
+}
+
+.cart-price {
+    text-align: right;
+    font-weight: 600;
+    color: #020617;
+}
+
+/* Quantity controls inside cart */
+.cart-controls {
+    display: inline-flex;
+    align-items: center;
+    border-radius: 999px;
+    border: 1px solid #D1D5DB;
+    overflow: hidden;
+    font-size: 0.9rem;
+}
+.cart-controls button {
+    border: none;
+    background: #F3F4F6;
+    padding: 0.22rem 0.65rem;
+    cursor: pointer;
+}
+.cart-controls span {
+    padding: 0.25rem 0.8rem;
+}
+
+/* Filter bar (used in Men/Women/Kids pages) */
+
+.filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+    margin-bottom: 1rem;
+    align-items: flex-end;
+}
+
+.filter-group {
+    display: flex;
+    flex-direction: column;
+    min-width: 110px;
+}
+
+.filter-group label {
+    font-size: 0.8rem;
+    margin-bottom: 0.2rem;
+    color: #111827;
+    opacity: 0.85;
+}
+
+.filter-group input,
+.filter-group select {
+    padding: 0.4rem 0.55rem;
+    border-radius: 10px;
+    border: 1px solid #D1D5DB;
+    font-size: 0.9rem;
+    background: #FFFFFF;
+}
+
+/* Generic form styling */
+
+form {
+    max-width: 420px;         /* Login, register, and smaller forms */
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+}
+
+/* Wider forms such as Sell and Checkout */
+#sell-form,
+#checkoutForm {
+    max-width: 540px;
+}
+
+label {
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: #111827;
+}
+
+input,
+textarea,
+select {
+    padding: 0.5rem 0.7rem;
+    border-radius: 10px;
+    border: 1px solid #D1D5DB;
+    font: inherit;
+    background: #FFFFFF;
+    color: #111827;
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: #9CA3AF;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+    outline: none;
+    border-color: #2563EB;
+    box-shadow: 0 0 0 3px rgba(37,99,235,0.22);
+}
+
+textarea {
+    min-height: 90px;
+    resize: vertical;
+}
+
+/* Validation error text */
+.error-message {
+    color: #B91C1C;
+    font-size: 0.82rem;
+}
+
+/* Login and register page card */
+
+.auth-card {
+    width: 420px;
+    margin: 2.5rem auto;
+    background: #FFFFFF;
+    padding: 2.1rem 2.4rem;
+    border-radius: 22px;
+    box-shadow: 0 18px 45px rgba(15,23,42,0.18);
+    text-align: center;
+}
+
+.auth-title {
+    font-family: "Poppins", sans-serif;
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 0.35rem;
+    color: #020617;
+}
+
+.auth-sub {
+    font-size: 1.2rem;
+    margin-bottom: 1.4rem;
+    color: #111827;
+}
+
+.auth-form {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+}
+
+.auth-form input,
+.auth-form select {
+    width: 100%;
+    padding: 0.6rem 0.85rem;
+    border-radius: 10px;
+    border: 1px solid #D1D5DB;
+    background: #FFFFFF;
+    font-size: 0.95rem;
+}
+
+.auth-btn {
+    padding: 0.65rem;
+    width: 100%;
+}
+
+/* Outline-style button under primary auth button */
+.auth-secondary-btn {
+    margin-top: 0.5rem;
+    padding: 0.55rem;
+    width: 100%;
+    border-radius: 999px;
+    border: 1px solid #0F172A;
+    background: #FFFFFF;
+    font-weight: 600;
+    font-size: 0.9rem;
+    cursor: pointer;
+}
+.auth-secondary-btn:hover {
+    background: #F3F4F6;
+}
+
+/* Optional “forgot password” button */
+.auth-forgot-btn {
+    margin-top: 0.35rem;
+    width: 100%;
+    background: transparent;
+    border: none;
+    color: #1D4ED8;
+    font-size: 0.9rem;
+    cursor: pointer;
+    text-decoration: underline;
+}
+.auth-forgot-btn:hover {
+    opacity: 0.8;
+}
+
+/* Small line that describes password rules */
+.password-rule {
+    font-size: 0.8rem;
+    color: #6B7280;
+    margin-top: -0.25rem;
+    margin-bottom: 0.3rem;
+}
+
+/* Layout for wider form-style pages (Sell, Contact, etc.) */
+.form-page-wrapper {
+    width: 100%;
+    padding: 2.5rem 1rem;
+    display: flex;
+    justify-content: center;
+}
+
+.form-card-heading {
+    text-align: left;
+    margin-bottom: 1.2rem;
+}
+
+.form-card-heading h2 {
+    font-size: 1.4rem;
+    margin-bottom: 0.2rem;
+}
+
+.form-card-heading p {
+    font-size: 0.9rem;
+    color: #6B7280;
+}
+
+.form-section-title {
+    text-align: left;
+    font-size: 1rem;
+    font-weight: 600;
+    margin-top: 1rem;
+    margin-bottom: 0.4rem;
+}
+
+.form-section-note {
+    text-align: left;
+    font-size: 0.85rem;
+    color: #6B7280;
+    margin-bottom: 0.4rem;
+}
+
+/* Wider card container for big forms */
+.form-card-wide {
+    width: 540px;
+}
+
+/* Layout for Men/Women/Kids pages: sidebar + main grid */
+
+.men-layout {
+    display: grid;
+    grid-template-columns: 220px minmax(0, 1fr);
+    gap: 1.8rem;
+}
+
+/* Sidebar heading */
+.side-nav h3 {
+    margin-bottom: 0.7rem;
+}
+
+/* Sidebar list of buttons */
+.side-nav ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+}
+
+/* Sidebar filter buttons for shoe type */
+.side-nav-btn {
+    width: 100%;
+    text-align: left;
+    padding: 0.4rem 0.9rem;
+    border-radius: 999px;
+    border: 1px solid #E5E7EB;
+    background: #f3f3f3;
+    color: #111827;
+    cursor: pointer;
+    font-size: 0.88rem;
+    font-weight: 500;
+    transition:
+        background-color 0.18s ease,
+        color 0.18s ease,
+        border-color 0.18s ease,
+        box-shadow 0.18s ease,
+        transform 0.12s ease;
+}
+
+.side-nav-btn:hover {
+    background: #dcdfe1;
+    border-color: #D1D5DB;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(15,23,42,0.12);
+}
+
+.side-nav-btn.active {
+    background: #0F172A;
+    color: #F9FAFB;
+    border-color: #0F172A;
+    box-shadow: 0 4px 12px rgba(15,23,42,0.3);
+}
+
+/* Site footer */
+
+footer {
+    margin-top: 0;
+    padding: 1rem 2rem;
+    background: #0F172A;
+    color: #E5E7EB;
+    font-size: 0.9rem;
+}
+
+.footer-inner {
+    max-width: 1120px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.9rem;
+}
+
+.footer-links a {
+    color: #FACC15;
+    text-decoration: none;
+    margin-right: 0.9rem;
+    font-size: 0.9rem;
+}
+.footer-links a:hover {
+    text-decoration: underline;
+}
+
+/* Generic home button style used where needed */
+.home-btn {
+    display: inline-block;
+    margin: 1rem;
+    padding: 0.5rem 1.1rem;
+    background: #FACC15;
+    color: #111827;
+    text-decoration: none;
+    font-weight: 600;
+    border-radius: 999px;
+    box-shadow: 0 3px 10px rgba(15,23,42,0.25);
+}
+.home-btn:hover {
+    background: #FBBF24;
+}
+
+/* Responsive tweaks */
+
+/* Medium screens */
+@media (max-width: 900px) {
+    header {
+        flex-wrap: wrap;
+        gap: 0.8rem;
+        padding: 0.8rem 1.2rem;
+    }
+
+    .search-bar {
+        order: 3;
+        width: 100%;
+    }
+
+    nav ul {
+        flex-wrap: wrap;
+        justify-content: flex-end;
+    }
+
+    .category-nav {
+        padding: 0.3rem 1.2rem 0.9rem;
+    }
+
+    .page-wrapper {
+        padding: 0 1.1rem 2rem;
+    }
+}
+
+/* Tablets and small laptops */
+@media (max-width: 768px) {
+    .hero-slider {
+        grid-template-columns: 1fr;
+        min-height: auto;
+    }
+
+    .hero-nav-btn {
+        margin: 0 auto;
+    }
+
+    .hero-image-frame {
+        max-width: 420px;
+        height: 320px;
+    }
+
+    .men-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .side-nav {
+        margin-bottom: 1rem;
+    }
+
+    .side-nav ul {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 0.4rem;
+    }
+
+    .side-nav-btn {
+        width: auto;
+    }
+
+    .auth-card,
+    .form-card-wide {
+        width: 100%;
+        margin: 1.6rem 0.5rem;
+    }
+}
+
+/* Phones */
+@media (max-width: 500px) {
+    .products-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .product-card {
+        padding: 1rem;
+    }
+
+    .main-card {
+        padding: 1.6rem 1.4rem;
+    }
+}
+
+/* Larger desktops: force three columns in men/women products grid */
+@media (min-width: 1024px) {
+    .men-content .products-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+/* Small product cards on seller profile page */
+
+.seller-listings {
+    margin-top: 2rem;
+}
+
+.seller-listings h3 {
+    margin-bottom: 1rem;
+}
+
+.product-grid-small {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, 120px);
+    gap: 16px;
+}
+
+/* Compact product card used on profile page */
+.product-card-small {
+    background: #fff;
+    border-radius: 10px;
+    padding: 8px;
+    box-shadow: 0px 2px 8px rgba(0,0,0,0.08);
+    text-align: center;
+    width: 120px;
+}
+
+.product-card-small img {
+    width: 100%;
+    height: 90px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.product-card-small .product-name {
+    font-size: 0.75rem;
+    margin-top: 4px;
+    font-weight: 600;
+}
+
+.product-card-small .product-price {
+    font-size: 0.8rem;
+    color: #007bff;
+    font-weight: bold;
+    margin-top: 2px;
+}
+
+.product-card-small a {
+    font-size: 0.7rem;
+    color: #007bff;
+    text-decoration: none;
+}
+
+/* Hover effect for small profile cards */
+.product-card-small {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    cursor: pointer;
+}
+
+.product-card-small:hover {
+    transform: translateY(-6px);
+    box-shadow: 0px 6px 14px rgba(0,0,0,0.15);
+}
